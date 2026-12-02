@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RPA&amp;AI 十一月项目汇报 · 2026年11月</title>
+
+<style>
+:root{
+  --navy:#12306e; --navy-2:#1c4694; --blue:#2f6bff; --blue-l:#e8f0ff;
+  --green:#12b886; --green-l:#e6f8f2; --orange:#f59f00; --orange-l:#fff6e5;
+  --purple:#7048e8; --purple-l:#f0ecff; --red:#e03131;
+  --ink:#1b2433; --ink-2:#3d4a5c; --muted:#7b8798; --line:#e6ebf3;
+  --bg:#f4f7fc; --card:#ffffff;
+  --r:16px; --shadow:0 2px 4px rgba(18,48,110,.04),0 10px 30px rgba(18,48,110,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+body{
+  font-family:"IBM Plex Sans","Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- 顶部导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
+  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line);
+}
+.nav .wrap{display:flex;align-items:center;gap:6px;height:62px;flex-wrap:wrap}
+.nav .brand{font-weight:700;color:var(--navy);font-size:15px;letter-spacing:.3px;margin-right:14px;white-space:nowrap}
+.nav .brand em{font-style:normal;color:var(--blue)}
+.nav a{
+  font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:6px 11px;border-radius:9px;
+  transition:.18s;white-space:nowrap;
+}
+.nav a:hover{background:var(--blue-l);color:var(--navy)}
+
+/* ---------- Hero ---------- */
+.hero{
+  background:
+    radial-gradient(900px 380px at 88% -10%, rgba(112,72,232,.42), transparent 60%),
+    radial-gradient(700px 340px at 6% 0%, rgba(47,107,255,.45), transparent 60%),
+    linear-gradient(135deg,#0b1f4d 0%, #12306e 55%, #1c4694 100%);
+  color:#fff;padding:64px 0 72px;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,#000,transparent 78%);
+}
+.hero .wrap{position:relative;z-index:2}
+.pill{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:6px 14px;border-radius:999px;letter-spacing:.6px;margin-bottom:22px;
+}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#5ee6b5;box-shadow:0 0 0 4px rgba(94,230,181,.25)}
+.hero h1{font-size:clamp(30px,4.6vw,48px);line-height:1.18;font-weight:800;letter-spacing:-.5px}
+.hero h1 span{
+  background:linear-gradient(100deg,#8ab4ff,#c6b3ff 60%,#7de3c0);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .sub{margin-top:16px;font-size:15.5px;color:rgba(255,255,255,.82);max-width:780px}
+.hero .meta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;font-size:13.5px}
+.hero .meta span{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  padding:7px 15px;border-radius:10px;color:rgba(255,255,255,.94);
+}
+.hero .meta b{font-weight:700;color:#fff}
+
+/* ---------- 章节 ---------- */
+section{padding:56px 0 8px}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:26px}
+.sec-no{
+  flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(140deg,var(--navy),var(--blue));color:#fff;font-weight:800;font-size:17px;
+  box-shadow:0 6px 16px rgba(47,107,255,.28);
+}
+.sec-head h2{font-size:23px;font-weight:800;letter-spacing:-.2px;line-height:1.35}
+.sec-head p{font-size:13.5px;color:var(--muted);margin-top:3px}
+.sec-head .tag{
+  margin-left:auto;font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;
+  background:var(--purple-l);color:var(--purple);border:1px solid #ddd4ff;white-space:nowrap;
+}
+.sec-head.purple .sec-no{background:linear-gradient(140deg,#2b1a6b,#7048e8);box-shadow:0 6px 16px rgba(112,72,232,.3)}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* KPI */
+.kpi{padding:22px 22px 20px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue)}
+.kpi.g::before{background:var(--green)} .kpi.o::before{background:var(--orange)} .kpi.p::before{background:var(--purple)}
+.kpi .lab{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.2px}
+.kpi .val{font-size:32px;font-weight:800;letter-spacing:-1px;margin-top:6px;color:var(--navy);line-height:1.15}
+.kpi .val small{font-size:14px;font-weight:600;color:var(--ink-2);margin-left:4px;letter-spacing:0}
+.kpi .note{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* 进度条 */
+.bar{height:9px;border-radius:99px;background:#eef2f9;overflow:hidden;margin-top:9px}
+.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),#6f9dff)}
+.bar.g>i{background:linear-gradient(90deg,var(--green),#4fd1a5)}
+.bar.o>i{background:linear-gradient(90deg,var(--orange),#ffc760)}
+
+/* 表格 */
+.tbl-wrap{padding:8px 8px 4px;overflow-x:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;min-width:760px}
+thead th{
+  background:#f7f9fd;color:var(--navy);font-weight:700;text-align:left;padding:13px 16px;
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+thead th:first-child{border-radius:12px 0 0 0} thead th:last-child{border-radius:0 12px 0 0}
+tbody td{padding:14px 16px;border-bottom:1px solid #f1f4fa;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafcff}
+td.num{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.chip.up{background:var(--green-l);color:var(--green)}
+.chip.hi{background:var(--purple-l);color:var(--purple)}
+.chip.warn{background:var(--orange-l);color:#b26a00}
+
+/* 通用小标题 */
+.h3{font-size:15.5px;font-weight:800;color:var(--navy);margin:0 0 12px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.h3::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(var(--blue),var(--purple));flex:0 0 auto}
+.pad{padding:24px}
+
+/* 流程卡 */
+.flow{padding:20px 22px;transition:.2s;border-left:4px solid transparent}
+.flow:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(18,48,110,.11)}
+.flow .ft{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.flow .ft h4{font-size:16px;font-weight:800;color:var(--navy)}
+.flow .badge{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:7px;background:var(--blue-l);color:var(--navy-2)}
+.flow .badge.done{background:var(--green-l);color:var(--green)}
+.flow .row{margin-top:8px;display:flex;gap:8px;align-items:flex-start}
+.flow .row i{
+  font-style:normal;flex:0 0 auto;font-size:11.5px;font-weight:700;color:#fff;background:var(--navy-2);
+  padding:2px 8px;border-radius:6px;margin-top:3px;white-space:nowrap;
+}
+.flow .row i.g{background:var(--green)} .flow .row i.o{background:var(--orange)}
+.flow .row p{font-size:13.6px;color:var(--ink-2)}
+.flow.c1{border-left-color:var(--blue)} .flow.c2{border-left-color:var(--purple)}
+.flow.c3{border-left-color:var(--green)} .flow.c4{border-left-color:var(--orange)}
+
+/* 成果编号卡 */
+.num-card{padding:22px;display:flex;gap:16px;align-items:flex-start}
+.num-card .n{
+  flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  font-weight:800;font-size:16px;background:var(--blue-l);color:var(--navy-2);
+}
+.num-card.g .n{background:var(--green-l);color:var(--green)}
+.num-card.p .n{background:var(--purple-l);color:var(--purple)}
+.num-card h4{font-size:15px;font-weight:800;margin-bottom:5px}
+.num-card p{font-size:13.5px;color:var(--ink-2)}
+
+/* 高亮重点区块 */
+.focus{
+  border:1px solid #ddd4ff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);
+  background:linear-gradient(180deg,#faf8ff,#fff 140px);
+}
+.focus .fh{display:flex;align-items:center;gap:12px;padding:18px 24px;background:linear-gradient(100deg,#2b1a6b,#4b2fbf 60%,#6a3fd6);color:#fff}
+.focus .fh .ic{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.focus .fh h3{font-size:17px;font-weight:800}
+.focus .fh p{font-size:12.5px;color:rgba(255,255,255,.78);margin-top:1px}
+.focus .fb{padding:24px}
+
+/* 列表 */
+ul.ck{list-style:none;display:grid;gap:10px}
+ul.ck li{position:relative;padding-left:26px;font-size:13.8px;color:var(--ink-2)}
+ul.ck li::before{
+  content:"";position:absolute;left:0;top:8px;width:15px;height:15px;border-radius:5px;
+  background:var(--green-l);border:1.5px solid #9fe0c9;
+}
+ul.ck li::after{content:"";position:absolute;left:4.5px;top:12px;width:5px;height:3px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg)}
+
+/* 链路时间线 */
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:8px 0;margin-top:6px}
+.chain .step{
+  font-size:12.8px;font-weight:700;color:var(--navy);background:#fff;border:1.5px solid #cdd9f0;
+  padding:8px 14px;border-radius:10px;white-space:nowrap;
+}
+.chain .step.end{background:linear-gradient(135deg,var(--green),#20c997);color:#fff;border-color:transparent}
+.chain .step.next{background:#fff6e5;border-color:#ffd591;color:#b26a00}
+.chain .arw{color:#b9c6de;font-weight:800;padding:0 10px}
+
+/* 对比两栏 / 说明卡 */
+.dual{padding:22px}
+.dual h4{font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.dual .dotb{width:9px;height:9px;border-radius:3px;background:var(--blue);flex:0 0 auto}
+.dual .dotp{width:9px;height:9px;border-radius:3px;background:var(--purple);flex:0 0 auto}
+.dual p{font-size:13.6px;color:var(--ink-2)}
+
+/* 大数字增长 */
+.growth{display:flex;align-items:center;justify-content:center;gap:26px;padding:30px 24px;flex-wrap:wrap}
+.growth .box{text-align:center}
+.growth .box .v{font-size:40px;font-weight:800;letter-spacing:-1.5px;line-height:1.1}
+.growth .box.from .v{color:var(--muted)} .growth .box.to .v{color:var(--purple)}
+.growth .box .k{font-size:12.8px;color:var(--muted);font-weight:600;margin-top:4px}
+.growth .to .k{color:var(--purple)}
+.growth .arw{font-size:30px;color:var(--blue);font-weight:800}
+
+/* ---------- AI 落地场景卡 ---------- */
+.case{overflow:hidden;display:flex;flex-direction:column;transition:.22s}
+.case:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(18,48,110,.13)}
+.case-h{
+  display:flex;align-items:center;gap:12px;padding:17px 22px;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#f7f9ff,#fff);
+}
+.case-n{
+  width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+  background:linear-gradient(140deg,#2b1a6b,#7048e8);color:#fff;font-weight:800;font-size:14px;
+  box-shadow:0 5px 14px rgba(112,72,232,.3);
+}
+.case-h h4{font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.35}
+.case-b{padding:20px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.case-k{font-size:12.3px;font-weight:800;color:var(--purple);letter-spacing:.4px;display:flex;align-items:center;gap:8px}
+.case-k::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--purple);flex:0 0 auto}
+.case-b p{font-size:13.4px;color:var(--ink-2)}
+.case-note{
+  font-size:12.8px;color:var(--ink-2);background:#f8fbff;border:1px solid #e3ecff;
+  border-radius:10px;padding:12px 14px;line-height:1.75;
+}
+.cmp{display:grid;gap:10px}
+.cmp-row{display:grid;grid-template-columns:100px 1fr 70px;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2)}
+.cmp-row span{font-weight:700;color:var(--navy-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-row b{text-align:right;color:var(--navy);font-variant-numeric:tabular-nums}
+.cmp-bar{height:12px;border-radius:99px;background:#eef2f9;overflow:hidden}
+.cmp-bar>i{display:block;height:100%;border-radius:99px}
+.spec{display:grid;gap:9px}
+.spec-row{display:grid;grid-template-columns:74px 1fr;gap:10px;font-size:13px;align-items:start}
+.spec-row span{font-size:11.8px;font-weight:700;color:#fff;background:var(--navy-2);padding:2px 8px;border-radius:6px;text-align:center}
+.spec-row p{font-size:13.2px;color:var(--ink-2)}
+.lk{
+  display:inline-flex;align-items:center;gap:8px;margin-top:auto;align-self:flex-start;
+  font-size:13px;font-weight:700;color:#fff;text-decoration:none;
+  background:linear-gradient(135deg,var(--navy),var(--blue));padding:10px 18px;border-radius:11px;
+  box-shadow:0 6px 16px rgba(47,107,255,.3);transition:.18s;
+}
+.lk:hover{transform:translateY(-1px);box-shadow:0 9px 22px rgba(47,107,255,.4)}
+
+/* 页签（Tab） */
+.tabs{display:flex;gap:6px;padding:14px 18px;flex-wrap:wrap;background:linear-gradient(180deg,#f8fafe,#fff);border-bottom:1px solid var(--line)}
+.tab{
+  border:1px solid transparent;background:transparent;font:inherit;font-size:13.8px;font-weight:700;
+  color:var(--ink-2);padding:9px 18px;border-radius:10px;cursor:pointer;transition:.18s;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.tab:hover{background:var(--blue-l);color:var(--navy)}
+.tab.active{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 6px 16px rgba(47,107,255,.28)}
+.tab-panel{display:none;padding:20px 22px 16px}
+.tab-panel.active{display:block}
+
+/* 图表容器 */
+.chart{width:100%;height:340px}
+
+/* 提示卡 */
+.notice{
+  border:1.5px dashed #c9d5ea;border-radius:var(--r);background:#fbfcff;padding:20px 24px;
+  font-size:13.3px;color:var(--ink-2);
+}
+.notice b{color:var(--navy)}
+.notice ol{margin:10px 0 0 20px;display:grid;gap:6px;font-size:13px}
+
+/* 获奖照片 */
+.award{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:start;margin-top:4px}
+.award .photo{margin-top:0}
+.award-txt p{font-size:13.6px;color:var(--ink-2)}
+.photo{margin:16px 0 0;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0b1f4d}
+.photo img{display:block;max-width:100%;max-height:430px;object-fit:contain;margin:0 auto}
+.photo figcaption{font-size:12.3px;color:var(--muted);text-align:center;padding:9px 12px;background:#f7f9fd;border-top:1px solid var(--line)}
+
+/* 页脚 */
+footer{margin-top:60px;padding:34px 0 44px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12.8px}
+footer b{color:var(--navy)}
+
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .sec-head .tag{margin-left:0}
+  .nav .wrap{height:auto;padding:10px 0}
+}
+@media(max-width:800px){.award{grid-template-columns:1fr}}
+@media(max-width:560px){
+  .g4{grid-template-columns:1fr}
+  .hero{padding:44px 0 52px}
+  .growth .box .v{font-size:32px}
+  .tabs{padding:12px}.tab{font-size:12.8px;padding:8px 13px}
+  .cmp-row{grid-template-columns:84px 1fr 62px;font-size:11.8px}
+  .spec-row{grid-template-columns:66px 1fr}
+}
+@media print{
+  .nav{display:none} body{background:#fff}
+  .card,.focus{box-shadow:none} section{page-break-inside:avoid}
+  .tab-panel{display:block !important}
+}
+
+  /* ---- 附件链接 ---- */
+  .att{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:8px;
+       font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap;transition:.15s;line-height:1.2}
+  .att.xls{background:#e7f7ee;color:#0b7a4b;border:1px solid #b7e6cd}
+  .att.xls:hover{background:#d1efdf;transform:translateY(-1px)}
+  .att.img{background:#e8efff;color:#1c46b8;border:1px solid #c2d4ff}
+  .att.img:hover{background:#d6e2ff;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <div class="brand">RPA&amp;AI 十一月项目汇报 <em>· 2026.11</em></div>
+    <a href="#overview">整体概览</a>
+    <a href="#monthly">月度概览</a>
+    <a href="#team">能力跃迁</a>
+    <a href="#next">十二月安排</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="pill"><span class="dot"></span>RPA × AI · 浏览器自动化正由 RPA 开发转向 AI 开发</div>
+    <h1>RPA&amp;AI 十一月项目汇报<br><span>AI 承接需求，能力走向跨部门复用</span></h1>
+    <p class="sub">65 个程序稳定运行，累计运行 4400 小时、累计节省人力 2750 人天、折合成本约 101.1 万元；本月新增 7 个流程、累计调优 6 个；浏览器自动化需求全面转为 AI 处理，整体效率跃迁；8 个程序具备跨部门复用条件。</p>
+    <div class="meta">
+      <span>汇报人：<b>罗昊、曾泽霖</b></span>
+      <span>汇报周期：<b>2026.11.01 — 2026.11.30</b></span>
+      <span>覆盖：<b>销售客服部 / 运营部 / 药品部 / 器械部 / 企管部 / 产品部 / 物流部 / 财务部 / 兴趣电商部</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section id="overview">
+  <div class="sec-head">
+    <div class="sec-no">01</div>
+    <div>
+      <h2>整体概览</h2>
+      <p>项目整体概览 · 内外部环境分析 · 开发与运行成效</p>
+    </div>
+  </div>
+
+  <div class="grid g4" style="margin-bottom:20px">
+    <div class="card kpi reveal">
+      <div class="lab">已开发运行程序</div>
+      <div class="val">65 <small>个</small></div>
+      <div class="note">覆盖销售客服 / 运营 / 企管 / 产品 / 物流 / 财务 / 兴趣电商</div>
+    </div>
+    <div class="card kpi g reveal">
+      <div class="lab">累计运行总时长</div>
+      <div class="val">4400 <small>小时</small></div>
+      <div class="note">在跑程序稳定运行，降本增效成效显著</div>
+    </div>
+    <div class="card kpi p reveal">
+      <div class="lab">累计节省人力</div>
+      <div class="val">2750 <small>人天</small></div>
+      <div class="note">累计运行 4400 小时 × 5 ÷ 8</div>
+    </div>
+    <div class="card kpi o reveal">
+      <div class="lab">累计节省金额</div>
+      <div class="val">101.1 <small>万元</small></div>
+      <div class="note">按口径折算：人天 × 8000 ÷ 21.75</div>
+    </div>
+  </div>
+
+  <div class="h3" style="margin-bottom:14px">1.1 项目整体进展</div>
+  <div class="card dual reveal" style="margin-bottom:20px">
+    <p>项目整体进展顺利，按计划推进。目前 RPA 开发运行已趋近稳定，开发程序 <b>65 个</b>，累计运行 <b>4400H</b>，节省人力 <b>2750 天</b>。整体开发节奏良好，后续将按计划推进。</p>
+    <p style="margin-top:12px;font-weight:800;color:var(--navy);font-size:13.5px">本月成效</p>
+    <p style="margin-top:6px">目前共开发 65 个程序，所有程序共运行 4400H，共节省人力 2750 天；<b>浏览器自动化逐步由 RPA 开发转为 AI 开发</b>，程序运行与人力节省成效显著。</p>
+  </div>
+
+  <div class="h3" style="margin-bottom:14px">1.2 内外部环境分析</div>
+  <div class="grid g2">
+    <div class="card dual reveal">
+      <h4><span class="dotb"></span>外部市场环境分析</h4>
+      <p>AI 技术迭代由<b>能力释放转向效率优先</b>，推理成本持续下降，Agent 应用加速向工业与实体场景渗透；MCP 等开放协议由连接标准迈向<b>安全标准</b>，相关安全规范正式立项。「人工智能+」政策加快落地，场景攻关与试点示范并行推进，支撑企业数智化转型。</p>
+      <p style="margin-top:10px">竞争格局中，AI 的比拼正由「用得多深」转向「<b>能否规模化复制</b>」，能否将已验证场景跨部门推广、沉淀为组织级能力资产，正成为拉开差距的关键；与此同时，数据安全、合规与 AI 治理原则要求走向规则落地。</p>
+      <p style="margin-top:10px">整体看，外部窗口仍在，但红利已由「单点尝鲜」进入「规模化复制」阶段，公司需加快把已验证场景复制成组织级能力资产，方能持续保持领先。</p>
+    </div>
+    <div class="card dual reveal">
+      <h4><span class="dotp"></span>内部市场环境分析</h4>
+      <p>公司 AI 应用正从「跨部门扩散」阶段迈入「<b>体系化规划</b>」阶段；使用场景由办公效率持续延伸至业务运营——全平台维价进入常态化迭代采集，达人筛选形成合作跟进清单，<b>2027 年 AI 全年规划同步成形</b>，能力建设由机会驱动转向规划驱动。</p>
+      <p style="margin-top:10px">能力沉淀由「打包可分享」转向「<b>常态化运行</b>」：四平台维价流程（含抖音）进入常态化迭代采集，结果经固定飞书链接交付，直接服务维价决策。</p>
+      <p style="margin-top:10px">但复杂决策、深度分析、流程重构等高价值深水区仍待系统突破，规划需求的兑现也依赖排期执行与跨部门协同。整体处于从「能用」向「好用、深用」转型的关键期，下一步重点是把规划落成排期、把样板变成体系。</p>
+    </div>
+  </div>
+</section>
+
+<section id="monthly">
+  <div class="sec-head">
+    <div class="sec-no">02</div>
+    <div>
+      <h2>月度概览</h2>
+      <p>十一月核心开发流程及价值</p>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:20px">
+    <div class="card kpi reveal">
+      <div class="lab">本月开发程序</div>
+      <div class="val">7 <small>个</small></div>
+      <div class="note">覆盖美团取数 / 超时订单 / 快手抓图 / 抖音评论 / 竞店价 / ERP 库存</div>
+    </div>
+    <div class="card kpi g reveal">
+      <div class="lab">累计调优程序</div>
+      <div class="val">6 <small>个</small></div>
+      <div class="note">现存 RPA 程序稳定运行，整体效率稳定增长</div>
+    </div>
+    <div class="card kpi o reveal">
+      <div class="lab">本月运行时长</div>
+      <div class="val">850 <small>小时</small></div>
+      <div class="note">4400 − 3550 小时，本月节省 531.25 人天 · 19.5 万元</div>
+    </div>
+  </div>
+
+  <div class="card reveal" style="margin-bottom:22px">
+    <div class="pad" style="padding-bottom:6px">
+      <div class="h3">本月新增流程明细（7 个）</div>
+      <p style="font-size:12.8px;color:var(--muted)">覆盖仿制药价链跟踪、超时订单预警、处方图抓取、评论分析、竞店比价、ERP 库存等业务场景</p>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:44px">#</th><th style="width:280px">流程名称</th><th>流程说明</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num">1</td>
+            <td><b>美团小程序仿制药链接跟踪</b></td>
+            <td style="color:var(--ink-2)">武田沃克及京东平台需追踪沃克专利到期仿制药的美团渠道信息，在美团小程序追踪仿制药价值链及市场销售情况</td>
+          </tr>
+          <tr>
+            <td class="num">2</td>
+            <td><b>超时订单自动抓取</b></td>
+            <td style="color:var(--ink-2)">天猫后台超时订单未及时跟进处理，由 AI 提醒相关负责人处理订单</td>
+          </tr>
+          <tr>
+            <td class="num">3</td>
+            <td><b>快手后台批量抓图</b></td>
+            <td style="color:var(--ink-2)">快手后台批量抓取处方图片</td>
+          </tr>
+          <tr>
+            <td class="num">4</td>
+            <td><b>抓取抖音视频评论</b></td>
+            <td style="color:var(--ink-2)">抓取视频评论，用于内容复盘分析</td>
+          </tr>
+          <tr>
+            <td class="num">5</td>
+            <td><b>快递对账 V3</b></td>
+            <td style="color:var(--ink-2)">快递对账的前期数据获取工作</td>
+          </tr>
+          <tr>
+            <td class="num">6</td>
+            <td><b>抖音竞店 TOP 品种到手价格抓取</b></td>
+            <td style="color:var(--ink-2)">抖音竞店重点品种日常价与活动价监测</td>
+          </tr>
+          <tr>
+            <td class="num">7</td>
+            <td><b>品牌代运营 ERP 自动查库存 V2</b></td>
+            <td style="color:var(--ink-2)">ERP 自动完成库存查询</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="h3" style="margin-bottom:14px">本月核心与成果</div>
+  <div class="card dual reveal" style="margin-bottom:18px">
+    <p>本月核心为<b>现阶段 AI 自动化能力跃迁</b>，目前的需求逐步用 AI 去完成，例如本月开发的<b>抖音评论数据抓取</b>、<b>抖店后台智能回复评论消息</b>，皆由 AI 自动完成。参加<b>影刀内部分享会</b>，对 AI 自动化、数字员工能力边界有了新的认知，明年需求开发会有新的倾向。</p>
+  </div>
+  <div class="grid g3">
+    <div class="card num-card reveal" style="border-top:4px solid var(--blue)">
+      <div class="n">1</div>
+      <div>
+        <h4>AI 自动化能力跃迁</h4>
+        <p style="margin-top:8px;font-size:13px;color:var(--ink-2)">现阶段 AI 自动化能力明显提升，业务需求正逐步由 AI 承接完成。</p>
+      </div>
+    </div>
+    <div class="card num-card g reveal" style="border-top:4px solid var(--green)">
+      <div class="n">2</div>
+      <div>
+        <h4>本月落地案例</h4>
+        <p style="margin-top:8px;font-size:13px;color:var(--ink-2)">已开发抖音评论数据抓取、抖店后台智能回复评论消息，均由 AI 自动完成。</p>
+      </div>
+    </div>
+    <div class="card num-card reveal" style="border-top:4px solid var(--purple)">
+      <div class="n" style="background:var(--purple-l);color:var(--purple)">3</div>
+      <div>
+        <h4>认知与方向更新</h4>
+        <p style="margin-top:8px;font-size:13px;color:var(--ink-2)">参加影刀内部分享会，对 AI 自动化及数字员工能力边界形成新认知，明年需求开发将出现新的倾向。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="sec-head">
+    <div class="sec-no">03</div>
+    <div>
+      <h2>能力跃迁与跨部门复用</h2>
+      <p>AI 承接需求 · 影刀内部分享 · 8 个程序可跨部门复用</p>
+    </div>
+  </div>
+
+  <div class="grid g3" style="margin-bottom:20px">
+    <div class="card kpi reveal">
+      <div class="lab">可跨部门复用程序</div>
+      <div class="val">8 <small>个</small></div>
+      <div class="note">已完成场景沉淀，具备复制条件</div>
+    </div>
+    <div class="card kpi g reveal">
+      <div class="lab">本月 AI 落地案例</div>
+      <div class="val">2 <small>个</small></div>
+      <div class="note">抖音评论抓取 · 抖店后台智能回复</div>
+    </div>
+    <div class="card kpi p reveal">
+      <div class="lab">参加影刀内部分享会</div>
+      <div class="val">1 <small>场</small></div>
+      <div class="note">对 AI 自动化与数字员工能力边界形成新认知</div>
+    </div>
+  </div>
+
+  <div class="card dual reveal" style="margin-bottom:18px">
+    <h4><span class="dotb"></span>1. 浏览器自动化：由 RPA 开发转向 AI 开发</h4>
+    <p>现阶段浏览器自动化需求<b>全部改用 AI 处理</b>，整体效率实现跃迁。本月开发的<b>抖音评论数据抓取</b>、<b>抖店后台智能回复评论消息</b>均由 AI 自动完成，标志着业务需求正逐步由 AI 承接，开发模式发生实质性转变。</p>
+    <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:14px">
+      <span class="chip hi">抖音评论数据抓取</span>
+      <span class="chip hi">抖店后台智能回复评论消息</span>
+      <span class="chip hi">浏览器自动化全面 AI 化</span>
+    </div>
+  </div>
+
+  <div class="card dual reveal" style="margin-bottom:18px">
+    <h4><span class="dotp"></span>2. 影刀内部分享会 · 认知与方向更新</h4>
+    <p>本月参加<b>影刀内部分享会</b>，对 AI 自动化、数字员工的能力边界有了新的认知：既看清了 AI 能承接的边界，也更明确了仍需 RPA 稳定托底的部分。<b>明年需求开发将出现新的倾向</b>——从「用 RPA 写流程」更多转向「用 AI 解决需求」。</p>
+  </div>
+
+  <div class="card dual reveal">
+    <h4><span class="dotb"></span>3. 可跨部门复用的 8 个程序</h4>
+    <p>现阶段以下 8 类程序已完成场景沉淀，<b>具备跨部门复用条件</b>：</p>
+    <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:14px"><span class="chip hi">多平台商品数据抓取</span><span class="chip hi">多平台成本核算</span><span class="chip hi">视频素材下载</span><span class="chip hi">直播监控</span><span class="chip hi">多平台底价查询</span><span class="chip hi">链接状态监控</span><span class="chip hi">商品评论抓取分析</span><span class="chip hi">投流检测预警</span></div>
+  </div>
+</section>
+
+<section id="next">
+  <div class="sec-head">
+    <div class="sec-no">04</div>
+    <div>
+      <h2>十二月工作安排</h2>
+      <p>2027 规划落地 · Skill 封装收尾 · 跨部门复用推广</p>
+    </div>
+  </div>
+
+  <div class="grid g3">
+    <div class="card num-card reveal" style="border-top:4px solid var(--purple)">
+      <div class="n" style="background:var(--purple-l);color:var(--purple)">1</div>
+      <div>
+        <h4>2027 年 AI 全年规划落地 <span class="chip hi" style="vertical-align:middle">重点</span></h4>
+        <ul class="ck" style="margin-top:10px">
+          <li>把十一月成形的 2027 全年规划拆成季度排期，明确场景清单与责任分工。</li>
+          <li>结合 AI 承接需求的趋势，调整明年需求开发的结构与优先级。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card num-card g reveal" style="border-top:4px solid var(--green)">
+      <div class="n">2</div>
+      <div>
+        <h4>Skill 封装收尾与复用推广</h4>
+        <ul class="ck" style="margin-top:10px">
+          <li>推进短视频自动剪辑、自动化生产脚本、自动化审核视频交付质量三个 Skill 的封装。</li>
+          <li>把 8 个可跨部门复用程序整理成使用说明，推动业务小组实际接入。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card num-card reveal" style="border-top:4px solid var(--blue)">
+      <div class="n">3</div>
+      <div>
+        <h4>RPA 开发运行常态化保障</h4>
+        <ul class="ck" style="margin-top:10px">
+          <li>保障 <b>65 个</b>在跑程序稳定运行，保持新流程开发与调优节奏。</li>
+          <li>持续巩固程序运行与人力节省成效。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p><b>RPA&amp;AI 十一月项目汇报</b> · 汇报人：罗昊、曾泽霖 · 汇报周期：2026.11.01 — 2026.11.30</p>
+    <p style="margin-top:6px">数据来源：RPA&amp;AI 项目月度汇报文档 · 本页为展示版</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- 滚动进场动画 ---------- */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on');}); return; }
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e);});
+})();
+</script>
+</body>
+</html>
