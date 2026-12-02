@@ -393,6 +393,52 @@ footer b{color:var(--navy)}
       <p style="margin-top:10px">但复杂决策、深度分析、流程重构等高价值深水区仍待系统突破，规划需求的兑现也依赖排期执行与跨部门协同。整体处于从「能用」向「好用、深用」转型的关键期，下一步重点是把规划落成排期、把样板变成体系。</p>
     </div>
   </div>
+  <div style="height:22px"></div>
+  <div class="card reveal">
+    <div class="pad" style="padding-bottom:0">
+      <div class="h3">1.3 程序数据概览</div>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-panel="panel-trend">📈 月度趋势</button>
+      <button class="tab" data-panel="panel-demand">🧩 需求分布</button>
+      <button class="tab" data-panel="panel-board">🏢 板块需求</button>
+      <button class="tab" data-panel="panel-progress">⚙️ 研发进度</button>
+    </div>
+    <div class="tab-panel active" id="panel-trend">
+      <div class="grid g2">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px">月份 · 总流程数（柱）＆ 运行时长 H（线）</div>
+          <div class="chart" id="chart-month-proc"></div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px">月份 · 运行时长 H（柱）＆ 当月节省元（线）</div>
+          <div class="chart" id="chart-month-save"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="panel-demand">
+      <div class="grid g2">
+        <div style="background:var(--blue-l);border-radius:12px;padding:22px 26px;display:flex;flex-direction:column;justify-content:center">
+          <div style="font-size:13px;color:var(--ink-2);font-weight:700">年度需求数量</div>
+          <div style="font-size:54px;font-weight:900;color:var(--blue);line-height:1.1;margin-top:6px">128</div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:8px">较十月 119 项新增 9 项</div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px">年度需求分布（共 128 项）</div>
+          <div class="chart" id="chart-demand-pie"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="panel-board">
+      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px">具体板块需求数（共 128 项）</div>
+      <div id="chart-demands-board" style="width:100%;height:470px"></div>
+    </div>
+    <div class="tab-panel" id="panel-progress">
+      <div style="font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:8px">RPA 自动化流程研发进度</div>
+      <div id="chart-dev-progress" style="width:100%;height:360px"></div>
+    </div>
+  </div>
+
 </section>
 
 <section id="monthly">
@@ -603,6 +649,195 @@ footer b{color:var(--navy)}
   </div>
 </footer>
 
+<script src="echarts.min.js"></script>
+<script>
+/* ---------- 程序数据概览：页签 + 图表懒渲染 ---------- */
+(function(){
+  if(typeof echarts === 'undefined') return;
+
+  var months  = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月'];
+  var flowCnt = [10,10,11,17,22,29,37,44,51,58,65];
+  var runH    = [10,10,100,110,120,260,500,710,750,800,850];
+  var saveY   = [2298.85,2298.85,22988.51,26445.97,39062.07,90804.6,116279.07,162789.2,174418.65,184000,195402.3];
+
+  function catAxis(){
+    return {type:'category',data:months,axisTick:{show:false},
+      axisLine:{lineStyle:{color:'#dfe6f2'}},axisLabel:{color:'#7b8798',fontSize:11}};
+  }
+
+  var BUILD = {
+    'chart-month-proc': function(el){
+      var c = echarts.init(el);
+      c.setOption({
+        grid:{left:6,right:8,top:54,bottom:4,containLabel:true},
+        tooltip:{trigger:'axis',axisPointer:{type:'cross'}},
+        legend:{data:['总流程数','运行时长(H)'],top:6,itemWidth:14,itemHeight:10,itemGap:16,textStyle:{fontSize:12}},
+        xAxis:catAxis(),
+        yAxis:[
+          {type:'value',name:'总流程数',nameTextStyle:{color:'#7b8798',fontSize:11},max:70,interval:10,
+            axisLabel:{color:'#7b8798',fontSize:11},splitLine:{lineStyle:{color:'#eef2f9'}}},
+          {type:'value',name:'运行时长(H)',nameTextStyle:{color:'#7b8798',fontSize:11},max:1000,interval:200,
+            axisLabel:{color:'#7b8798',fontSize:11},splitLine:{show:false}}
+        ],
+        series:[
+          {name:'总流程数',type:'bar',data:flowCnt,barWidth:14,itemStyle:{color:'#2f6bff',borderRadius:[5,5,0,0]},
+            label:{show:true,position:'top',color:'#2f6bff',fontSize:10.5,fontWeight:700}},
+          {name:'运行时长(H)',type:'line',yAxisIndex:1,data:runH,symbol:'circle',symbolSize:6,
+            lineStyle:{color:'#e03131',width:2.2},itemStyle:{color:'#e03131'},
+            label:{show:true,position:'top',color:'#e03131',fontSize:10.5,fontWeight:700,distance:6}}
+        ]
+      });
+      return c;
+    },
+
+    'chart-month-save': function(el){
+      var c = echarts.init(el);
+      c.setOption({
+        grid:{left:6,right:8,top:54,bottom:4,containLabel:true},
+        tooltip:{trigger:'axis',axisPointer:{type:'cross'},
+          formatter:function(p){
+            var s = '<b>' + p[0].name + '</b>';
+            p.forEach(function(x){
+              s += '<br>' + x.seriesName + '：' + (x.seriesName === '当月节省(元)'
+                   ? Number(x.value).toLocaleString('zh-CN') + ' 元' : x.value + ' H');
+            });
+            return s;
+          }},
+        legend:{data:['运行时长(H)','当月节省(元)'],top:6,itemWidth:14,itemHeight:10,itemGap:16,textStyle:{fontSize:12}},
+        xAxis:catAxis(),
+        yAxis:[
+          {type:'value',name:'运行时长(H)',nameTextStyle:{color:'#7b8798',fontSize:11},max:1000,interval:200,
+            axisLabel:{color:'#7b8798',fontSize:11},splitLine:{lineStyle:{color:'#eef2f9'}}},
+          {type:'value',name:'当月节省(元)',nameTextStyle:{color:'#7b8798',fontSize:11},max:250000,interval:50000,
+            axisLabel:{color:'#7b8798',fontSize:11,formatter:function(v){return (v/10000) + '万';}},splitLine:{show:false}}
+        ],
+        series:[
+          {name:'运行时长(H)',type:'bar',data:runH,barWidth:14,itemStyle:{color:'#12b886',borderRadius:[5,5,0,0]},
+            label:{show:true,position:'top',color:'#0ca678',fontSize:10.5,fontWeight:700}},
+          {name:'当月节省(元)',type:'line',yAxisIndex:1,data:saveY,symbol:'circle',symbolSize:6,
+            lineStyle:{color:'#f59f00',width:2.2},itemStyle:{color:'#f59f00'},
+            label:{show:true,position:'top',color:'#d9480f',fontSize:10.5,fontWeight:700,distance:6,
+              formatter:function(p){return (p.value/10000).toFixed(1) + '万';}}}
+        ]
+      });
+      return c;
+    },
+
+    'chart-demand-pie': function(el){
+      var pieData = [
+        {name:'运营',value:47},{name:'后台',value:26},{name:'内容',value:19},
+        {name:'中台',value:14},{name:'销售顾问',value:14},{name:'采购',value:5},{name:'其他',value:3}
+      ];
+      var c = echarts.init(el);
+      c.setOption({
+        color:['#2f6bff','#12b886','#f59f00','#7048e8','#e64980','#20c997','#adb5bd'],
+        tooltip:{trigger:'item',formatter:'{b}：{c} 项（{d}%）'},
+        legend:{orient:'vertical',right:'4%',top:'middle',icon:'circle',itemWidth:10,itemHeight:10,
+          itemGap:13,textStyle:{fontSize:12.5,color:'#3d4a5c'},
+          formatter:function(name){
+            var it = pieData.filter(function(x){return x.name === name;})[0];
+            return name + '  ' + (it ? it.value : '') + ' 项';
+          }},
+        series:[{
+          type:'pie',radius:['42%','66%'],center:['33%','52%'],avoidLabelOverlap:true,
+          data:pieData,
+          label:{show:true,fontSize:11.5,color:'#3d4a5c',formatter:'{d}%'},
+          labelLine:{length:9,length2:7},
+          itemStyle:{borderColor:'#fff',borderWidth:2}
+        }]
+      });
+      return c;
+    },
+
+    'chart-demands-board': function(el){
+      var boards = [
+        ['产品',16],['大药房运营',14],['销售顾问',13],['RPA',10],['兴趣电商-拼多多',9],
+        ['物流',8],['财务',8],['内容-抖音',7],['代运营部门',7],['采购-大卫',6],
+        ['全渠道',6],['内容-素材',5],['质检',5],['天猫超市运营',4],
+        ['大药房运营-拼多多',3],['代运营-拼多多',3],['商品',2],['未标注',2]
+      ];
+      var c = echarts.init(el);
+      c.setOption({
+        grid:{left:8,right:52,top:16,bottom:6,containLabel:true},
+        tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:'{b}：{c} 项'},
+        xAxis:{type:'value',max:18,interval:3,axisLabel:{color:'#7b8798',fontSize:11},
+          splitLine:{lineStyle:{color:'#eef2f9'}}},
+        yAxis:{type:'category',inverse:true,data:boards.map(function(b){return b[0];}),
+          axisLine:{show:false},axisTick:{show:false},axisLabel:{color:'#3d4a5c',fontSize:12}},
+        series:[{
+          type:'bar',barWidth:15,data:boards.map(function(b){return b[1];}),
+          itemStyle:{borderRadius:[0,6,6,0],color:function(p){
+            var v = p.value; if(v >= 14) return '#12306e'; if(v >= 9) return '#2f6bff';
+            if(v >= 6) return '#6f9dff'; return '#a9c4ff';
+          }},
+          label:{show:true,position:'right',fontSize:11.5,fontWeight:700,color:'#12306e'}
+        }]
+      });
+      return c;
+    },
+
+    'chart-dev-progress': function(el){
+      var c = echarts.init(el);
+      c.setOption({
+        grid:{left:6,right:20,top:44,bottom:6,containLabel:true},
+        tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:'{b}：{c} 个'},
+        legend:{data:['记录数'],top:6,itemWidth:14,itemHeight:10,textStyle:{fontSize:12}},
+        xAxis:{type:'category',data:['已完成','沟通中','进行中','未开始'],axisTick:{show:false},
+          axisLine:{lineStyle:{color:'#dfe6f2'}},axisLabel:{color:'#3d4a5c',fontSize:14,fontWeight:600}},
+        yAxis:{type:'value',max:70,interval:10,axisLabel:{color:'#7b8798',fontSize:11},
+          splitLine:{lineStyle:{color:'#eef2f9'}}},
+        series:[{
+          name:'记录数',type:'bar',barWidth:78,
+          data:[
+            {value:65,itemStyle:{color:'#2f6bff'}},
+            {value:2, itemStyle:{color:'#f59f00'}},
+            {value:3, itemStyle:{color:'#e03131'}},
+            {value:58,itemStyle:{color:'#adb5bd'}}
+          ],
+          itemStyle:{borderRadius:[7,7,0,0]},
+          label:{show:true,position:'top',fontSize:16,fontWeight:800,color:'#12306e'}
+        }]
+      });
+      return c;
+    }
+  };
+
+  var made = {}, done = {};
+
+  function visible(id){ var el = document.getElementById(id); return el && el.offsetParent !== null; }
+
+  function initPanel(pid){
+    if(done[pid]) {
+      Object.keys(BUILD).forEach(function(id){
+        if(made[id] && document.getElementById(id) && document.getElementById(id).closest('.tab-panel').id === pid) made[id].resize();
+      });
+      return;
+    }
+    done[pid] = true;
+    document.querySelectorAll('#' + pid + ' [id^="chart-"]').forEach(function(el){
+      if(BUILD[el.id] && !made[el.id]){ made[el.id] = BUILD[el.id](el); }
+    });
+  }
+
+  document.querySelectorAll('.tabs .tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      var pid = t.getAttribute('data-panel');
+      document.querySelectorAll('.tabs .tab').forEach(function(x){ x.classList.remove('active'); });
+      t.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(function(pp){
+        pp.classList.toggle('active', pp.id === pid);
+      });
+      initPanel(pid);
+    });
+  });
+
+  window.addEventListener('resize', function(){
+    Object.keys(made).forEach(function(id){ if(visible(id)) made[id].resize(); });
+  });
+
+  initPanel('panel-trend');
+})();
+</script>
 <script>
 /* ---------- 滚动进场动画 ---------- */
 (function(){
