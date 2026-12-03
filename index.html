@@ -344,7 +344,7 @@ footer b{color:var(--navy)}
     <div class="sec-no">01</div>
     <div>
       <h2>整体概览</h2>
-      <p>项目整体概览 · 内外部环境分析 · 开发与运行成效</p>
+      <p>项目整体概览 · 项目整体进展 · 程序数据概览</p>
     </div>
   </div>
 
@@ -378,25 +378,10 @@ footer b{color:var(--navy)}
     <p style="margin-top:6px">目前共开发 65 个程序，所有程序共运行 4400H，共节省人力 2750 天；<b>浏览器自动化逐步由 RPA 开发转为 AI 开发</b>，程序运行与人力节省成效显著。</p>
   </div>
 
-  <div class="h3" style="margin-bottom:14px">1.2 内外部环境分析</div>
-  <div class="grid g2">
-    <div class="card dual reveal">
-      <h4><span class="dotb"></span>外部市场环境分析</h4>
-      <p>AI 技术迭代由<b>能力释放转向效率优先</b>，推理成本持续下降，Agent 应用加速向工业与实体场景渗透；MCP 等开放协议由连接标准迈向<b>安全标准</b>，相关安全规范正式立项。「人工智能+」政策加快落地，场景攻关与试点示范并行推进，支撑企业数智化转型。</p>
-      <p style="margin-top:10px">竞争格局中，AI 的比拼正由「用得多深」转向「<b>能否规模化复制</b>」，能否将已验证场景跨部门推广、沉淀为组织级能力资产，正成为拉开差距的关键；与此同时，数据安全、合规与 AI 治理原则要求走向规则落地。</p>
-      <p style="margin-top:10px">整体看，外部窗口仍在，但红利已由「单点尝鲜」进入「规模化复制」阶段，公司需加快把已验证场景复制成组织级能力资产，方能持续保持领先。</p>
-    </div>
-    <div class="card dual reveal">
-      <h4><span class="dotp"></span>内部市场环境分析</h4>
-      <p>公司 AI 应用正从「跨部门扩散」阶段迈入「<b>体系化规划</b>」阶段；使用场景由办公效率持续延伸至业务运营——全平台维价进入常态化迭代采集，达人筛选形成合作跟进清单，<b>2027 年 AI 全年规划同步成形</b>，能力建设由机会驱动转向规划驱动。</p>
-      <p style="margin-top:10px">能力沉淀由「打包可分享」转向「<b>常态化运行</b>」：四平台维价流程（含抖音）进入常态化迭代采集，结果经固定飞书链接交付，直接服务维价决策。</p>
-      <p style="margin-top:10px">但复杂决策、深度分析、流程重构等高价值深水区仍待系统突破，规划需求的兑现也依赖排期执行与跨部门协同。整体处于从「能用」向「好用、深用」转型的关键期，下一步重点是把规划落成排期、把样板变成体系。</p>
-    </div>
-  </div>
   <div style="height:22px"></div>
   <div class="card reveal">
     <div class="pad" style="padding-bottom:0">
-      <div class="h3">1.3 程序数据概览</div>
+      <div class="h3">1.2 程序数据概览</div>
     </div>
     <div class="tabs">
       <button class="tab active" data-panel="panel-trend">📈 月度趋势</button>
@@ -516,6 +501,37 @@ footer b{color:var(--navy)}
           </tr>
         </tbody>
       </table>
+    </div>
+  </div>
+
+  <div class="h3" style="margin-bottom:14px">十一月核心开发流程及价值</div>
+  <div class="grid g2" style="margin-bottom:20px">
+    <div class="card flow c1 reveal">
+      <div class="ft"><h4>1.1 抓取抖音视频评论</h4><span class="badge done">已上线</span></div>
+      <div class="row"><i>业务痛点</i><p>内容复盘需要逐条翻看视频评论，人工统计耗时长、难成规模，评论里的真实反馈容易漏掉。</p></div>
+      <div class="row"><i g>核心功能</i><p>由 <b>AI 自动抓取</b>抖音视频评论并按视频归集，输出可直接用于内容复盘分析的结构化数据。</p></div>
+      <div class="row"><i o>成效</i><p>内容复盘从人工翻评论转为自动取数，评论数据可批量沉淀，为选题与内容优化提供依据。</p></div>
+    </div>
+
+    <div class="card flow c2 reveal">
+      <div class="ft"><h4>1.2 快手后台批量抓图</h4><span class="badge done">已上线</span></div>
+      <div class="row"><i>业务痛点</i><p>处方审核需要从快手后台逐单下载处方图片，人工操作量大、容易漏单。</p></div>
+      <div class="row"><i g>核心功能</i><p>在快手后台<b>批量抓取处方图片</b>并落地归档，一次性完成多单图片获取。</p></div>
+      <div class="row"><i o>成效</i><p>处方图获取由人工逐单下载转为批量自动执行，减少重复劳动、降低漏单风险。</p></div>
+    </div>
+
+    <div class="card flow c3 reveal">
+      <div class="ft"><h4>1.3 抖音竞店 TOP 品种到手价格抓取</h4><span class="badge done">已上线</span></div>
+      <div class="row"><i>业务痛点</i><p>竞店重点品种价格随时调整，人工盯价只能抽查，日常价与活动价难以持续掌握。</p></div>
+      <div class="row"><i g>核心功能</i><p>持续抓取抖音竞店 <b>TOP 品种</b>的<b>日常价与活动价</b>，形成可比的价格台账。</p></div>
+      <div class="row"><i o>成效</i><p>竞店价格监测从抽查变为常态跟踪，为定价与活动策略提供实时依据。</p></div>
+    </div>
+
+    <div class="card flow c4 reveal">
+      <div class="ft"><h4>1.4 美团小程序仿制药链接跟踪</h4><span class="badge done">已上线</span></div>
+      <div class="row"><i>业务痛点</i><p>沃克专利到期后仿制药集中进场，美团渠道的价值链与销售情况需持续跟踪，人工在小程序内翻找效率极低。</p></div>
+      <div class="row"><i g>核心功能</i><p>在美团小程序内跟踪<b>武田沃克及京东平台</b>相关仿制药的渠道信息，抓取<b>价值链与市场销售</b>数据。</p></div>
+      <div class="row"><i o>成效</i><p>仿制药在美团渠道的铺货与销售情况形成可跟踪的数据视图，为品类机会判断提供依据。</p></div>
     </div>
   </div>
 
