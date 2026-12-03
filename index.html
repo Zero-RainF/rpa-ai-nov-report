@@ -371,7 +371,74 @@ footer b{color:var(--navy)}
     </div>
   </div>
 
-  <div class="h3" style="margin-bottom:14px">1.1 项目整体进展</div>
+<!-- 目标表 -->
+  <div class="card reveal" style="margin-bottom:20px">
+    <div class="pad" style="padding-bottom:6px">
+      <div class="h3">1.1 项目整体概览</div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>项目指标</th><th>年度总目标</th><th>目标值</th>
+            <th>截止 11 月主流程实际值</th><th>年度完成进度</th><th>同期进度</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>主流程覆盖数量</b></td>
+            <td>≥15 个正式上线的 AI 自动化主流程序</td>
+            <td class="num">15</td><td class="num">14</td>
+            <td style="min-width:180px">
+              <div style="font-weight:800;color:var(--navy)">93.3%</div>
+              <div class="bar"><i style="width:93.3%"></i></div>
+            </td>
+            <td><span class="chip up">107%</span></td>
+          </tr>
+          <tr>
+            <td><b>子流程覆盖数量</b></td>
+            <td>≥17 个正式上线的 AI 自动化垂直场景程序</td>
+            <td class="num">17</td><td class="num">44</td>
+            <td style="min-width:180px">
+              <div style="font-weight:800;color:var(--green)">258.8% <span class="chip up" style="margin-left:4px">超额</span></div>
+              <div class="bar g"><i style="width:100%"></i></div>
+            </td>
+            <td><span class="chip up">313%</span></td>
+          </tr>
+          <tr>
+            <td><b>推广复用性</b></td>
+            <td>至少 8 个流程具备跨部门复制条件</td>
+            <td class="num">8</td><td class="num">8</td>
+            <td style="min-width:180px">
+              <div style="font-weight:800;color:var(--navy)">100.0%</div>
+              <div class="bar o"><i style="width:100%"></i></div>
+            </td>
+            <td><span class="chip up">116%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 说明：两栏 -->
+  <div class="grid g2" style="margin-bottom:22px">
+    <div class="card dual reveal">
+      <h4><span class="dotp"></span>运行与节省成效</h4>
+      <p>全部程序累计运行总时长 <b>4400 小时</b>，本月新增运行 <b>850 小时</b>；累计节省人力时间 <b>2750 人天</b>（按运行时长 × 5 ÷ 8 折算），折合人力成本约 <b>101.1 万元</b>。在跑程序数由 58 个增至 <b>65 个</b>，运行稳定、降本增效持续放大。</p>
+    </div>
+    <div class="card dual reveal">
+      <h4><span class="dotb"></span>覆盖部门</h4>
+      <p style="margin-bottom:10px">横向覆盖核心业务域：</p>
+      <div style="display:flex;flex-wrap:wrap;gap:7px">
+        <span class="chip hi">销售客服部</span><span class="chip hi">运营部</span><span class="chip hi">药品部</span>
+        <span class="chip hi">器械部</span><span class="chip hi">企管部</span><span class="chip hi">产品部</span>
+        <span class="chip hi">物流部</span><span class="chip hi">财务部</span><span class="chip hi">兴趣电商部</span>
+      </div>
+      <p style="margin-top:12px">其中 <b>8 个程序</b>已具备跨部门复用条件，推广复用性年度目标 <b>8/8 已达成</b>。</p>
+    </div>
+  </div>
+
+  <div class="h3" style="margin-bottom:14px">1.2 项目整体进展</div>
   <div class="card dual reveal" style="margin-bottom:20px">
     <p>项目整体进展顺利，按计划推进。目前 RPA 开发运行已趋近稳定，开发程序 <b>65 个</b>，累计运行 <b>4400H</b>，节省人力 <b>2750 天</b>。整体开发节奏良好，后续将按计划推进。</p>
     <p style="margin-top:12px;font-weight:800;color:var(--navy);font-size:13.5px">本月成效</p>
@@ -381,7 +448,7 @@ footer b{color:var(--navy)}
   <div style="height:22px"></div>
   <div class="card reveal">
     <div class="pad" style="padding-bottom:0">
-      <div class="h3">1.2 程序数据概览</div>
+      <div class="h3">1.3 程序数据概览</div>
     </div>
     <div class="tabs">
       <button class="tab active" data-panel="panel-trend">📈 月度趋势</button>
@@ -606,12 +673,7 @@ footer b{color:var(--navy)}
     <p>本月参加<b>影刀内部分享会</b>，对 AI 自动化、数字员工的能力边界有了新的认知：既看清了 AI 能承接的边界，也更明确了仍需 RPA 稳定托底的部分。<b>明年需求开发将出现新的倾向</b>——从「用 RPA 写流程」更多转向「用 AI 解决需求」。</p>
   </div>
 
-  <div class="card dual reveal">
-    <h4><span class="dotb"></span>3. 可跨部门复用的 8 个程序</h4>
-    <p>现阶段以下 8 类程序已完成场景沉淀，<b>具备跨部门复用条件</b>：</p>
-    <div style="display:flex;flex-wrap:wrap;gap:9px;margin-top:14px"><span class="chip hi">多平台商品数据抓取</span><span class="chip hi">多平台成本核算</span><span class="chip hi">视频素材下载</span><span class="chip hi">直播监控</span><span class="chip hi">多平台底价查询</span><span class="chip hi">链接状态监控</span><span class="chip hi">商品评论抓取分析</span><span class="chip hi">投流检测预警</span></div>
-  </div>
-</section>
+  </section>
 
 <section id="next">
   <div class="sec-head">
